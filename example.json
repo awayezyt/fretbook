@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "title": "Estrada de Âmbar",
+  "artist": "Exemplo fictício",
+  "key": "Am",
+  "bpm": 90,
+  "capo": 0,
+  "tuning": [
+    "E",
+    "A",
+    "D",
+    "G",
+    "B",
+    "E"
+  ],
+  "sections": [
+    {
+      "name": "Introdução",
+      "type": "tablature",
+      "content": [
+        "e|------0---|",
+        "B|----1---1-|",
+        "G|--2-------|",
+        "D|----------|",
+        "A|0---------|",
+        "E|----------|"
+      ]
+    },
+    {
+      "name": "Verso",
+      "type": "chords",
+      "content": [
+        "[Am]Uma estrada [C]de âmbar"
+      ]
+    },
+    {
+      "name": "Batida",
+      "type": "strumming",
+      "pattern": [
+        "D",
+        "D",
+        "U",
+        "U",
+        "D",
+        "U"
+      ],
+      "chords": [
+        "Am",
+        "C"
+      ]
+    }
+  ]
+}
