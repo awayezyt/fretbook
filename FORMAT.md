@@ -1,0 +1,2 @@
+# Formato v1
+Um JSON pode conter uma música ou uma lista de músicas. Campos: version (1), title (obrigatório), artist, id (opcional, identificador estável), key, bpm, capo, tuning (grave para agudo), status, source (platform e url), sections. Seções: name, type e content (lista de linhas). Tipos: chords (acordes entre colchetes, antes da letra), tablature (linhas monoespaçadas), text (notas), strumming (pattern com D/U e chords, ambos listas). Não invente informações ausentes. Preserve a fonte. Use conteúdo autorizado ou fornecido pelo usuário. Exemplo em example.json.
