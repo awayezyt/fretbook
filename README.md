@@ -1,0 +1,2 @@
+# Fretbook
+Aplicativo local de repertório de violão, sem dependências externas. Abra index.html ou execute `python -m http.server 8000` nesta pasta e visite http://localhost:8000. Chrome/Edge: use Pasta local para gravar repertoire.json. Reconecte a pasta após reabrir. O cache local do navegador é auxiliar; exporte backups. Outros navegadores podem importar/exportar manualmente. Não há sincronização externa. Consulte FORMAT.md para gerar músicas.
