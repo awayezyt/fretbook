@@ -14,9 +14,9 @@ function renderChordLine(p,line){
   p.style.cssText='font-family:monospace;white-space:pre;overflow-x:auto;line-height:1.5';
   if(!marks.length){p.textContent=plain;return}
   if(!plain.trim()){const a=el('div',marks.map(m=>m.label).join('   '));a.style.color='#f2a35e';a.style.fontWeight='bold';p.append(a);return}
-  const rows=[];
-  for(const mark of marks){let i=rows.findIndex(x=>x.length<=mark.at);if(i<0){i=rows.length;rows.push('')}rows[i]=rows[i].padEnd(mark.at,' ')+mark.label+' ';}
-  for(const row of rows){const a=el('div',row);a.style.color='#f2a35e';a.style.fontWeight='bold';p.append(a)}
+  let row='';
+  for(const mark of marks){const at=Math.max(mark.at,row.length);row=row.padEnd(at,' ')+mark.label+' ';}
+  const chordRow=el('div',row);chordRow.style.color='#f2a35e';chordRow.style.fontWeight='bold';p.append(chordRow);
   if(plain.trim())p.append(el('div',plain));
 }
 
