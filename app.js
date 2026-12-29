@@ -7,13 +7,14 @@ function notice(t){$('notice').textContent=t}function persist(){localStorage.set
 function download(data,name){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 const mobile=()=>matchMedia('(max-width:1000px)').matches;
 function mobilePanel(which){document.body.classList.toggle('library-open',which==='library');document.body.classList.toggle('chords-open',which==='chords');$('mobile-library').setAttribute('aria-expanded',String(which==='library'));$('mobile-chords').setAttribute('aria-expanded',String(which==='chords'));}
-$('mobile-library').onclick=()=>mobilePanel(document.body.classList.contains('library-open')?'song':'library');
+$('mobile-library').onclick=()=>{mobilePanel('library');clearInterval(scrollTimer);scrollTimer=null;window.scrollTo(0,0);};
 $('mobile-song').onclick=()=>{mobilePanel('song');$('song-panel').scrollIntoView({block:'start'});};
 $('mobile-chords').onclick=()=>mobilePanel(document.body.classList.contains('chords-open')?'song':'chords');
 let lyricSize=15;try{lyricSize=Math.max(11,Math.min(22,Number(localStorage.getItem('fretbook-font'))||15))}catch{}
 function setLyricSize(n){lyricSize=Math.max(11,Math.min(22,n));document.documentElement.style.setProperty('--lyric-size',lyricSize+'px');try{localStorage.setItem('fretbook-font',String(lyricSize))}catch{}}
 setLyricSize(lyricSize);mobilePanel('library');
-function renderList(){const q=$('search').value.toLowerCase();$('list').replaceChildren();$('count').textContent=songs.length+' música(s)';for(const s of songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q))){const b=el('button',null,'song'+(s.id===selected?' active':''));b.append(el('strong',s.title),el('div',s.artist||'Artista não informado'));b.onclick=()=>{selected=s.id;activeVersion='';editing=false;render();if(mobile()){mobilePanel('song');window.scrollTo(0,0)}};$('list').append(b)}}
+$('mobile-picker').onchange=()=>{const id=$('mobile-picker').value;if(!songs.some(s=>s.id===id))return;selected=id;activeVersion='';editing=false;render();mobilePanel('song');window.scrollTo(0,0);};
+function renderList(){const picker=$('mobile-picker');if(picker){picker.replaceChildren(new Option('Selecionar música…',''));for(const song of songs)picker.append(new Option(song.title+' — '+song.artist,song.id));picker.value=selected||'';}const q=$('search').value.toLowerCase();$('list').replaceChildren();$('count').textContent=songs.length+' música(s)';for(const s of songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q))){const b=el('button',null,'song'+(s.id===selected?' active':''));b.append(el('strong',s.title),el('div',s.artist||'Artista não informado'));b.onclick=()=>{selected=s.id;activeVersion='';editing=false;render();if(mobile()){mobilePanel('song');window.scrollTo(0,0)}};$('list').append(b)}}
 function btn(label,fn,cls){const b=el('button',label,cls);b.onclick=async()=>{try{await fn()}catch(e){notice(e.message)}};return b}function field(parent,label,value,tag='input'){parent.append(el('label',label));const e=el(tag);e.value=value??'';parent.append(e);return e}
 function renderChordLine(p,line){
   const marks=[];let plain='',last=0;
